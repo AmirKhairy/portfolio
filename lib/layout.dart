@@ -58,7 +58,7 @@ class Layout extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'From idea to execution — I turn concepts into fully working systems with precision and passion.',
+            'From idea to execution - I turn concepts into fully working systems with precision and passion.',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white70,

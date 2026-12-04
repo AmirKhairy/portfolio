@@ -9,6 +9,47 @@ class PortfolioPage extends StatelessWidget {
 
   final List<Project> projects = const [
     Project(
+      name: 'Qatra',
+      imagePath: 'assets/images/qatra.png',
+      externalUrls: [
+        'https://apps.apple.com/us/app/%D9%82%D8%B7%D8%B1%D8%A9-qatra/id1603683145',
+        'https://play.google.com/store/apps/details?id=com.cdark.devsuperapp.qatrahapp',
+      ],
+    ),
+    Project(
+      name: 'Qatra Captain',
+      imagePath: 'assets/images/qatra_captain.png',
+      externalUrls: [
+        'https://apps.apple.com/us/app/%D9%83%D8%A7%D8%A8%D8%AA%D9%86-%D9%82%D8%B7%D8%B1%D8%A9-%D9%85%D9%86%D8%A7%D8%AF%D9%8A%D8%A8/id1603695820',
+        'https://play.google.com/store/apps/details?id=com.cdark.devsuperapp.qatrah.driver',
+      ],
+    ),
+    Project(
+      name: 'Bulkito',
+      imagePath: 'assets/images/bulkito.png',
+      externalUrls: [
+        'https://play.google.com/store/apps/details?id=com.amirkhairy.bulkito',
+      ],
+    ),
+    Project(
+      name: 'Muzakkir (مُذكّر)',
+      imagePath: 'assets/images/muzakkir.png',
+      externalUrls: [
+        'https://play.google.com/store/apps/details?id=com.amirkhairy.muzakkir',
+      ],
+    ),
+    Project(
+      name: 'Farm IQ',
+      imagePath: 'assets/images/farm_iq.png',
+      githubUrl: 'https://github.com/GraduationProject-FCITU/frontend-mobile',
+      externalUrls: ['https://lnkd.in/p/ewb6CQxg'],
+    ),
+    Project(
+      name: 'Basmty',
+      imagePath: 'assets/images/basmty.png',
+      githubUrl: 'https://github.com/AmirKhairy/Basmty',
+    ),
+    Project(
       name: 'Smart Label',
       imagePath: 'assets/images/smart_label.png',
       githubUrl: 'https://github.com/AmirKhairy/SmartLabel',
@@ -52,40 +93,6 @@ class PortfolioPage extends StatelessWidget {
       githubUrl: 'https://github.com/AmirKhairy/Todo-App-Flutter',
       linkedInUrl:
           'https://www.linkedin.com/posts/amir-khairy-35ba06291_flutter-dart-statemanagement-activity-7291818869608837120-719x?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEbOcncBrWXkbystPnInBqk7wVf7eIkWgqQ',
-    ),
-    Project(
-      name: 'Qatra',
-      imagePath: 'assets/images/qatra.png',
-      externalUrls: [
-        'https://apps.apple.com/us/app/%D9%82%D8%B7%D8%B1%D8%A9-qatra/id1603683145',
-        'https://play.google.com/store/apps/details?id=com.cdark.devsuperapp.qatrahapp',
-      ],
-    ),
-    Project(
-      name: 'Qatra Captain',
-      imagePath: 'assets/images/qatra_captain.png',
-      externalUrls: [
-        'https://apps.apple.com/us/app/%D9%83%D8%A7%D8%A8%D8%AA%D9%86-%D9%82%D8%B7%D8%B1%D8%A9-%D9%85%D9%86%D8%A7%D8%AF%D9%8A%D8%A8/id1603695820',
-        'https://play.google.com/store/apps/details?id=com.cdark.devsuperapp.qatrah.driver',
-      ],
-    ),
-    Project(
-      name: 'Farm IQ',
-      imagePath: 'assets/images/farm_iq.png',
-      githubUrl: 'https://github.com/GraduationProject-FCITU/frontend-mobile',
-      externalUrls: ['https://lnkd.in/p/ewb6CQxg'],
-    ),
-    Project(
-      name: 'Basmty',
-      imagePath: 'assets/images/basmty.png',
-      githubUrl: 'https://github.com/AmirKhairy/Basmty',
-    ),
-    Project(
-      name: 'Muzakkir (مُذكّر)',
-      imagePath: 'assets/images/muzakkir.png',
-      externalUrls: [
-        'https://play.google.com/store/apps/details?id=com.amirkhairy.muzakkir',
-      ],
     ),
   ];
 
@@ -158,14 +165,16 @@ class PortfolioPage extends StatelessWidget {
 
 class Project {
   final String name;
-  final String imagePath;
+  final String? imagePath;
+  final FaIconData? icon;
   final String? githubUrl;
   final String? linkedInUrl;
   final List<String> externalUrls;
 
   const Project({
     required this.name,
-    required this.imagePath,
+    this.imagePath,
+    this.icon,
     this.githubUrl,
     this.linkedInUrl,
     this.externalUrls = const [],
@@ -193,12 +202,23 @@ class _ProjectCardState extends State<ProjectCard> {
         borderRadius: BorderRadius.circular(16),
         child: Stack(
           children: [
-            Image.asset(
-              widget.project.imagePath,
-              fit: BoxFit.cover,
-              width: double.infinity,
-              height: double.infinity,
-            ),
+            if (widget.project.imagePath != null)
+              Image.asset(
+                widget.project.imagePath!,
+                fit: BoxFit.cover,
+                width: double.infinity,
+                height: double.infinity,
+              )
+            else
+              Container(
+                color: const Color.fromARGB(255, 25, 25, 25),
+                alignment: Alignment.center,
+                child: FaIcon(
+                  widget.project.icon ?? FontAwesomeIcons.mobileScreenButton,
+                  color: const Color.fromARGB(255, 61, 144, 215),
+                  size: 72,
+                ),
+              ),
             AnimatedOpacity(
               duration: const Duration(milliseconds: 300),
               opacity: _isHovering ? 1.0 : 0.0,

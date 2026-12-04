@@ -57,10 +57,10 @@ class ResumePage extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(fontSize: 22, color: blue, fontWeight: FontWeight.bold)), const SizedBox(height: 14), child]),
       );
 
-  Widget _summary() => _card('Professional Summary', const Text('Flutter and Dart Developer with a B.Sc. in Computer Science and 1+ year of professional experience shipping production Android and iOS apps. Published 3 apps on the App Store and Google Play. Strong in Flutter, BLoC/Cubit, Clean Architecture, Firebase, RESTful APIs, UI/UX and responsive design, and real-time features with SignalR.', style: TextStyle(color: Colors.white, height: 1.5)));
+  Widget _summary() => _card('Professional Summary', const Text('Flutter and Dart Developer with a B.Sc. in Computer Science and 1+ year of professional experience shipping production Android and iOS apps. Published 4 apps on the App Store and Google Play. Strong in Flutter, BLoC/Cubit, Clean Architecture, Firebase, RESTful APIs, UI/UX and responsive design, and real-time features with SignalR.', style: TextStyle(color: Colors.white, height: 1.5)));
 
   Widget _experience() => _card('Professional Experience', Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        _heading('Flutter Developer | Designinsta', 'Intern, then Full-Time from 12/2025 | 09/2025 - Present'),
+        _heading('Flutter Developer | Designinsta', 'Intern, then Full-Time from 12/2025 | 09/2025 - 11/2026'),
         _body('Moved from intern to full-time developer in 3 months, owning feature delivery and production bug fixes on cross-platform Flutter apps using GetX and Firebase. Debug and resolve production issues, including Firebase and deep-link flows, keeping live apps stable. Ship work through Agile sprints with Jira, Git branching, and pull-request code reviews.'),
       ]));
 
@@ -68,8 +68,11 @@ class ResumePage extends StatelessWidget {
         _heading('Qatra & Qatra Captain - Water Donation Platform and Driver App', 'App Store & Google Play'),
         _body('Flutter, GetX, Firebase, Moyasar. Shipped 2 apps (customer and driver) to both the App Store and Google Play: users buy water and donate it to mosques, with delivery guaranteed within 24 hours. Integrated Moyasar online payments and real-time order tracking, with photo and video proof of delivery.'),
         const SizedBox(height: 12),
+        _heading('Bulkito - Gym Workout & Progress Tracker', 'Google Play'),
+        _body('Flutter, Cubit, Supabase, Google Sign-In. Published a workout-tracking app for logging machines, weights, reps, duration, routines, body weight, goals, exercise tutorials, and workout/rest timers, with per-machine performance history.'),
+        const SizedBox(height: 12),
         _heading('Farm IQ - Smart Cattle Management App', 'Graduation Project (A+)'),
-        _body('Flutter, GetX, REST API, SignalR, FCM, Dio. Built a 2-role (Admin/Worker) app with live cattle health telemetry charts, AI alerts, JWT auth with automatic token refresh, and real-time team chat with SignalR.'),
+        _body('Flutter, GetX, REST API, SignalR, FCM, Dio. Built a 2-role (Admin/Worker) app with live cattle health telemetry charts and critical/warning AI alerts, JWT auth with automatic token refresh, and real-time team chat with SignalR, typing indicators, online presence, and @mentions.'),
         const SizedBox(height: 12),
         _heading('Smart Label - E-Commerce App', 'College Project'),
         _body('Flutter, BLoC/Cubit, MVVM, Clean Architecture, REST API. Built the full shopping flow with product browsing, cart management, instant price updates, and an admin dashboard.'),
@@ -83,7 +86,7 @@ class ResumePage extends StatelessWidget {
         _body('GPA: 3.44 / 4.0\nGraduation Project: A+'),
       ]));
 
-  Widget _skills() => _card('Technical Skills', const Text('Mobile: Dart, Flutter SDK, Flutter Web, mobile UI/UX, responsive UI, localization (Arabic/English), theming, local and push notifications.\n\nState & Architecture: BLoC, Cubit, GetX, Clean Architecture, MVVM, Repository Pattern.\n\nBackend & Data: RESTful APIs, Dio, JWT, Firebase (Authentication, FCM, Firestore, Realtime Database, Storage, Cloud Functions), Supabase, SignalR, SQLite, Hive.\n\nTools: Git/GitHub, CI/CD, Agile/Jira, Postman, Figma, unit testing, AI-assisted development and code review.', style: TextStyle(color: Colors.white, height: 1.5)));
+  Widget _skills() => _card('Technical Skills', const Text('Mobile: Dart, Flutter SDK, Flutter Web, mobile UI/UX, responsive UI, animations, localization (Arabic/English), theming, local and push notifications.\n\nState & Architecture: BLoC, Cubit, GetX, Riverpod, Clean Architecture, MVVM, Repository Pattern.\n\nBackend & Data: RESTful APIs, Dio, JWT, Firebase (Authentication, FCM, Firestore, Realtime Database, Storage, Cloud Functions), Supabase Auth, Google Sign-In, deep links, SignalR, SQLite, Hive.\n\nTools: Git/GitHub, CI/CD, Agile/Jira, Postman, Figma, unit testing, AI-assisted development, agentic coding, and AI code review.', style: TextStyle(color: Colors.white, height: 1.5)));
 
   Widget _additional() => _card('Education & Training', const Text('Flutter Training, ITI (07/2025 - 08/2025): responsive UIs, Cubit, Hive, Firebase, FCM, and REST APIs.\n\niSUPPLY Hackathon 2.0 (2025): built real-time order tracking, FCM push notifications, and a 4-stage order status lifecycle (Pending, Confirmed, Shipped, Delivered).\n\nLanguages: Arabic (Native), English (Professional working proficiency)', style: TextStyle(color: Colors.white, height: 1.6)));
 
